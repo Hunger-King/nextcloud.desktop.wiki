@@ -77,31 +77,86 @@ docker compose up –build
 
 ### 來源
 
-<b style="font-weight:normal;" id="docs-internal-guid-2ceb7076-7fff-243f-4d60-069ea9ea34bd"><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:decimal;font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1"></li></ol><div dir="ltr" style="margin-left:0pt;" align="left">
+<b style="font-weight:normal;" id="docs-internal-guid-57e1ba82-7fff-125d-5863-dc19f44deaf0"><div dir="ltr" style="margin-left:0pt;" align="left">
 來源 | https://github.com/nextcloud/desktop
 -- | --
 分支(branch) | master
 提交(commit) | 14c03bf76f1dca94bcd080c5dfc5d5f4a15ff7d2
-提交日期 | 2023/12/05
-同步日期 | 2023/12/05
 版本 | 3.12.0
-版本日期 | 2023/12/05
-
+日期 | 2023/12/05
 </div></b>
 
 ### Weblate 元件 
-<b style="font-weight:normal;" id="docs-internal-guid-68c01cdc-7fff-0125-a451-80952f8625e3"><ol style="margin-top:0;margin-bottom:0;padding-inline-start:48px;"><li dir="ltr" style="list-style-type:decimal;font-size:11pt;font-family:Arial,sans-serif;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;" aria-level="1"></li></ol><div dir="ltr" style="margin-left:0pt;" align="left">
-組建名稱 | desktop
+<b style="font-weight:normal;" id="docs-internal-guid-6d4c264d-7fff-716d-c371-8263b64738d2"><div dir="ltr" style="margin-left:0pt;" align="left">
+組件名稱 | desktop
 -- | --
-版本控制系統 | Git
-來源碼儲存庫 | git@dev.steps.tw:ru8tp6/nextcloud.desktop.git
-儲存庫分支 | i18n
-翻譯檔案格式 | QT Linguist 翻譯檔
-翻譯檔案遮罩 | translations/client_*.ts
-儲存庫推送URL | git@dev.steps.tw:ru8tp6/nextcloud.desktop.git
-推送分支 | i18n
-單語的基底語言檔 | translations/client_en_GB.ts
-新翻譯的模板 | translations/client_en_GB.ts
-語言篩選 | ^(en_GB\|zh_TW)$
-
+檔案格式 | QT Linguist 翻譯檔
+檔案遮罩 | translations/client_*.ts
+單語言的基底語言檔 | translations/client_en_GB.ts
+語言篩選 | ^(zh_TW)$
 </div></b>
+
+### 建立Demo測試
+環境：Ubuntu 22.04
+工具：
+OpenSSL 1.1.x
+QtKeychain (https://github.com/frankosterfeld/qtkeychain)
+Qt 5.15 (這邊安裝5.15.2)
+zlib
+CMake
+A C++14 compiler
+
+安裝相關依賴與工具
+```
+安裝qt5 => https://www.qt.io/download-qt-installer =>選擇 第一個Custom installation => 
+在select components畫面，勾選Archive，其他兩個Prview跟Lastest support release要去掉=>按filter
+不勾選6.x版(要取消)，選取5.15.2版進行安裝=>開始安裝。
+
+用qt5 開啟 CMakeLists.txt =>基本上看缺甚麼就裝甚麼。
+```
+```
+sudo apt install git
+sudo apt install cmake openssl
+sudo apt install zlib1g-dev
+sudo apt install PkgConfig
+sudo apt-get install pkg-config
+sudo apt-get install libqt5websockets5-dev
+sudo apt-get install qt5keychain-dev
+sudo apt-get install sqlite3
+sudo apt-get install libkf5archive-dev
+sudo apt-get install inkscape
+sudo apt-get install libkf5kio-dev
+sudo apt-get install libqt5webkit5-dev
+sudo apt-get install extra-cmake-modules
+sudo apt-get install libqt5svg5-dev
+sudo apt-get install qtquickcontrols2-5-dev
+sudo apt-get install qtbase5-private-dev
+sudo apt-get install qtwebengine5-dev
+```
+
+下載專案
+```
+git clone https://github.com/nextcloud/desktop.git
+```
+
+進入專案
+```
+cd desktop
+```
+
+使用命令編譯並安裝 (也可以用qt5編譯並安裝)
+```
+cmake -S . -B build -DCMAKE_INSTALL_PREFIX=~/nextcloud-desktop-client -DCMAKE_BUILD_TYPE=Debug
+
+cmake --build build --target install
+```
+
+使用位置
+```
+如使用命令編譯並安裝，預設安裝在
+cd ~/nextcloud-desktop-client。
+如要開啟桌面版，則請運行
+~/nextcloud-desktop-client/bin/nextcloud
+或
+~/desktop/build/bin/nextcloud
+```
